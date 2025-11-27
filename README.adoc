@@ -1,0 +1,36 @@
+= BlueCat
+
+OpenNMS configuration for BlueCat devices.
+
+== Installation
+
+.Download and install from GitHub
+[source, bash]
+----
+mkdir ${HOME}/opennms-config-workspace
+cd ${HOME}/opennms-config-workspace
+git clone https://github.com/opennms-config-modules/bluecat.git
+----
+
+=== Data Collection
+
+.Install datacollection configuration
+[source, bash]
+----
+cp ${HOME}/opennms-config-workspace/bluecat/datacollection/*.xml ${OPENNMS_HOME}/etc/datacollection
+cp ${HOME}/opennms-config-workspace/bluecat/resource-types.d/*.xml ${OPENNMS_HOME}/etc/resource-types.d
+----
+
+.Include in datacollection-config.xml
+[source, xml]
+----
+<include-collection dataCollectionGroup="BlueCat"/>
+----
+
+=== Graph Report Definitions
+
+.Install graph report definitions
+[source, bash]
+----
+cp ${HOME}/opennms-config-workspace/bluecat/graphs/*.properties ${OPENNMS_HOME}/etc/snmp-graph.properties.d
+----
